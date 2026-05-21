@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #2c2420; transition: 0.5s; cursor: pointer; }
+        body.is-on { background-color: #fdf5e6; }
+        .plate { width: 140px; height: 210px; background: linear-gradient(145deg, #ffffff, #e0e0e0); border: 8px solid #b0b0b0; border-radius: 15px; display: flex; justify-content: center; align-items: center; box-shadow: 0 15px 30px rgba(0,0,0,0.6); }
+        .switch { width: 60px; height: 120px; background: #333; border: 3px solid #000; position: relative; }
+        .knob { width: 56px; height: 58px; background: linear-gradient(to bottom, #eee, #888); position: absolute; top: 2px; left: 2px; transition: 0.2s; box-shadow: 0 4px 5px rgba(0,0,0,0.5); }
+        .is-on .knob { top: 60px; }
+    </style>
+</head>
+<body>
+    <div class="plate" id="mainSwitch">
+        <div class="switch"><div class="knob"></div></div>
+    </div>
+    <audio id="audio" src="bill.mp3"></audio>
+
+    <script>
+        const s = document.getElementById('mainSwitch');
+        const a = document.getElementById('audio');
+        s.onclick = () => {
+            document.body.classList.toggle('is-on');
+            s.classList.toggle('is-on');
+            a.currentTime = 0;
+            a.play().catch(e => console.log("Audio needs user interaction"));
+        };
+    </script>
+</body>
+</html>
